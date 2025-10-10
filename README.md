@@ -2,17 +2,6 @@
 
 This is a hands-on example of using the pre-plan hooks in a TFC agent to execute tflint against a set of terraform configuration. 
 
-# The Problem 
-It is possible with certain datasources in Terraform to expose sensitive environment variables from the HCP Terraform Agent environment. 
-
-Take for example the `external` datasource. A user can use this to execute any command on the host running the terraform `init|plan|apply` commands. While this can be useful, it also allows the user to run a command such as `env`. This will print all the environment variables available to the agent, including some sensitive values. 
-
-Traditionally, the way to prevent using a certain datasource would be with Sentinel rules, however those rules are evaluated _post_ plan. This means that the `external` datasource could print sensitive values _during_ plan and those values would be displayed even before Sentinel is executed. 
-
-# A solution
-One solution to this problem is to prevent the use of certain datasources even before a _plan_ is run using the pre-plan hooks available to us within a custom HCP Terraform agent. This example is using a pre-plan hook to execute `tflint` to perform the checks against the terraform code.
-
-
 # Tutorial
 ## Building the custom HCP Terraform agent
 
