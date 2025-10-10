@@ -18,7 +18,7 @@ One solution to this problem is to prevent the use of certain datasources even b
 
 Clone the repository.
 ```
-git clone 
+git clone git@github.com:chrisdola/custom-tfc-agent-with-tflint-hook.git
 ```
 
 CD into the tfc-agent directory.
