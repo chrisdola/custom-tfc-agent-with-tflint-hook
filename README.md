@@ -81,8 +81,8 @@ Replace your agent token/name before running the command.
 docker run -e TFC_AGENT_TOKEN=<token> -e TFC_AGENT_NAME=<agent-name> -e \
   tfc-agent-custom:hooks
 ```
-[!NOTE] 
-If you don't already have an agent name/token, steps to configure that can be found [here](https://developer.hashicorp.com/terraform/cloud-docs/agents/agent-pools). 
+> [!NOTE] 
+> If you don't already have an agent name/token, steps to configure that can be found [here](https://developer.hashicorp.com/terraform/cloud-docs/agents/agent-pools). 
 
 ## 
 
@@ -108,8 +108,8 @@ Update main.tf with your org/workspace names.
     }
     ...
 ```
-[!NOTE] 
-Make sure your workspace is configured to use the custom agent. 
+> [!NOTE] 
+> Make sure your workspace is configured to use the custom agent. 
 
 ### Run terraform init & plan
 ```
