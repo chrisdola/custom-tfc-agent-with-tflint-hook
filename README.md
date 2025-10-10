@@ -153,6 +153,33 @@ Error: Data source uses provider 'external' which is not allowed. Allowed provid
   21: data "external" "env" {
 ```
 
+### Test with no rule violations
+Comment out the data and output blocks from the main.tf. 
+
+Run `terraform plan` again. You'll notice that the pre-plan hook still executed and printed `No tflint violations found` since no rules failed.
+
+```
+% terraform plan
+Running plan in HCP Terraform. Output will stream here. Pressing Ctrl-C
+will stop streaming the logs, but will not stop the plan running remotely.
+
+Preparing the remote plan...
+
+Waiting for the plan to start...
+
+Terraform v1.13.3
+on linux_arm64
+Executing pre-plan hook...
+Running tflint
+Installing "rts" plugin...
+No signing key configured. Set "signing_key" to verify that the release is signed by the plugin developer
+Installed "rts" (source: github.com/drewmullen/tflint-ruleset-rts, version: 0.1.0)
+No tflint violations found
+Initializing plugins and modules...
+
+No changes. Your infrastructure matches the configuration.
+```
+
 
 # References
 
